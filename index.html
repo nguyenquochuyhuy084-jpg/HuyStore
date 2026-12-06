@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Firebase Realtime Database (Compat SDK cho single-file HTML) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
@@ -28,12 +27,7 @@
   </script>
 
   <style>
-    /* =====================================================================
-       1. NỀN TẢNG & 60FPS GPU ANIMATION (CHỈ TRANSFORM & OPACITY)
-       ===================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -96,19 +90,9 @@
       transition: border-color 0.14s ease;
     }
 
-    .neon-input::placeholder {
-      color: #94a3b8;
-      opacity: 1;
-    }
-
-    .neon-input:focus {
-      border-color: #22d3ee;
-    }
-
-    select.neon-input option {
-      background-color: #0d0919;
-      color: #f8fafc;
-    }
+    .neon-input::placeholder { color: #94a3b8; opacity: 1; }
+    .neon-input:focus { border-color: #22d3ee; }
+    select.neon-input option { background-color: #0d0919; color: #f8fafc; }
 
     .btn-neon-violet {
       background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
@@ -117,12 +101,7 @@
       border-radius: 12px;
       font-weight: 800;
       cursor: pointer;
-      transform: translateZ(0);
-      transition: transform 0.12s ease, opacity 0.14s ease;
     }
-
-    .btn-neon-violet:hover { opacity: 0.94; }
-    .btn-neon-violet:active { transform: translate3d(0, 0, 0) scale(0.98); }
 
     .btn-neon-cyan {
       background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
@@ -131,12 +110,7 @@
       border-radius: 12px;
       font-weight: 800;
       cursor: pointer;
-      transform: translateZ(0);
-      transition: transform 0.12s ease, opacity 0.14s ease;
     }
-
-    .btn-neon-cyan:hover { opacity: 0.94; }
-    .btn-neon-cyan:active { transform: translate3d(0, 0, 0) scale(0.98); }
 
     .btn-neon-emerald {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -145,12 +119,7 @@
       border-radius: 12px;
       font-weight: 800;
       cursor: pointer;
-      transform: translateZ(0);
-      transition: transform 0.12s ease, opacity 0.14s ease;
     }
-
-    .btn-neon-emerald:hover { opacity: 0.94; }
-    .btn-neon-emerald:active { transform: translate3d(0, 0, 0) scale(0.98); }
 
     .btn-neon-amber {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
@@ -159,12 +128,7 @@
       border-radius: 12px;
       font-weight: 900;
       cursor: pointer;
-      transform: translateZ(0);
-      transition: transform 0.12s ease, opacity 0.14s ease;
     }
-
-    .btn-neon-amber:hover { opacity: 0.94; }
-    .btn-neon-amber:active { transform: translate3d(0, 0, 0) scale(0.98); }
 
     .btn-ghost-dark {
       background-color: #18122e;
@@ -173,17 +137,8 @@
       border-radius: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
-    .btn-ghost-dark:hover {
-      background-color: #241b44;
-      border-color: rgba(139, 92, 246, 0.45);
-    }
-
-    /* =====================================================================
-       2. HẠT RƠI NỀN (TỐI ĐA 10 HẠT, KHÔNG CHẶN THAO TÁC)
-       ===================================================================== */
     #ambientParticlesLayer {
       position: fixed;
       inset: 0;
@@ -193,9 +148,7 @@
       transform: translateZ(0);
     }
 
-    #ambientParticlesLayer.effects-off {
-      display: none;
-    }
+    #ambientParticlesLayer.effects-off { display: none; }
 
     .ambient-flake {
       position: absolute;
@@ -206,34 +159,19 @@
       pointer-events: none;
       animation: ambientDrift var(--dur, 12s) linear var(--delay, 0s) infinite;
       will-change: transform, opacity;
-      contain: layout style;
     }
 
     @keyframes ambientDrift {
-      0% {
-        transform: translate3d(0, -24px, 0) rotate(0deg);
-        opacity: 0;
-      }
-      14% {
-        opacity: var(--max-op, 0.68);
-      }
-      86% {
-        opacity: var(--max-op, 0.68);
-      }
-      100% {
-        transform: translate3d(var(--drift, 20px), calc(100dvh + 28px), 0) rotate(var(--spin, 220deg));
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -24px, 0) rotate(0deg); opacity: 0; }
+      14% { opacity: var(--max-op, 0.68); }
+      86% { opacity: var(--max-op, 0.68); }
+      100% { transform: translate3d(var(--drift, 20px), calc(100dvh + 28px), 0) rotate(var(--spin, 220deg)); opacity: 0; }
     }
 
-    /* =====================================================================
-       3. HIỆU ỨNG CHUYỂN ĐỘNG ẢNH / GIF / VIDEO MẶT HÀNG
-       ===================================================================== */
     .media-frame {
       position: relative;
       overflow: hidden;
       background-color: #07050f;
-      contain: layout paint;
     }
 
     .media-asset {
@@ -244,36 +182,21 @@
       transform: translateZ(0);
     }
 
-    .motion-none {
-      animation: none;
-    }
-
-    .motion-kenburns {
-      animation: motionKenburns 7.5s ease-in-out infinite;
-      will-change: transform;
-    }
-
+    .motion-none { animation: none; }
+    .motion-kenburns { animation: motionKenburns 7.5s ease-in-out infinite; }
     @keyframes motionKenburns {
       0% { transform: translate3d(0, 0, 0) scale(1); }
       50% { transform: translate3d(-2.5%, -2%, 0) scale(1.1); }
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    .motion-float {
-      animation: motionFloat 3.6s ease-in-out infinite;
-      will-change: transform;
-    }
-
+    .motion-float { animation: motionFloat 3.6s ease-in-out infinite; }
     @keyframes motionFloat {
       0%, 100% { transform: translate3d(0, 0, 0) scale(1.03); }
       50% { transform: translate3d(0, -4px, 0) scale(1.05); }
     }
 
-    .motion-pulse {
-      animation: motionPulse 2.8s ease-in-out infinite;
-      will-change: transform, opacity;
-    }
-
+    .motion-pulse { animation: motionPulse 2.8s ease-in-out infinite; }
     @keyframes motionPulse {
       0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.94; }
       50% { transform: translate3d(0, 0, 0) scale(1.045); opacity: 1; }
@@ -283,15 +206,9 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(
-        115deg,
-        transparent 25%,
-        rgba(255, 255, 255, 0.22) 50%,
-        transparent 75%
-      );
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
       transform: translate3d(-135%, 0, 0);
       animation: motionScanSweep 3.4s ease-in-out infinite;
-      will-change: transform;
     }
 
     @keyframes motionScanSweep {
@@ -324,7 +241,6 @@
       text-decoration: none;
       transform: translateZ(0);
       animation: zaloPulseBeat 2.8s ease-in-out infinite;
-      will-change: transform;
     }
 
     @keyframes zaloPulseBeat {
@@ -335,9 +251,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* =====================================================================
-       4. KIẾN TRÚC MODAL KHÔNG CHẶN THAO TÁC KHI ĐÓNG
-       ===================================================================== */
     .modal-backdrop {
       display: none;
       visibility: hidden;
@@ -365,10 +278,7 @@
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    .pop-in {
-      animation: popIn 0.16s ease-out forwards;
-      will-change: transform, opacity;
-    }
+    .pop-in { animation: popIn 0.16s ease-out forwards; }
   </style>
 </head>
 <body>
@@ -442,7 +352,6 @@
     </header>
 
     <main class="flex-1 px-3 pt-3 pb-24 space-y-3">
-      <!-- TAB 1: KHO ACC -->
       <section id="tab-kho-acc" class="space-y-3">
         <div id="khoCategoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
 
@@ -483,7 +392,6 @@
         <div id="khoPagination" class="flex items-center justify-center gap-1.5 pt-1"></div>
       </section>
 
-      <!-- TAB 2: TÚI MÙ -->
       <section id="tab-tui-mu" class="hidden space-y-3">
         <div class="neon-card p-3 flex items-center justify-between gap-2">
           <div>
@@ -509,7 +417,6 @@
         <div id="tuiMuGrid" class="space-y-2.5"></div>
       </section>
 
-      <!-- TAB 3: VÒNG QUAY -->
       <section id="tab-vong-quay" class="hidden space-y-3">
         <div class="neon-card p-3.5 flex flex-col items-center space-y-3">
           <div class="w-full flex items-center justify-between gap-2">
@@ -553,4 +460,47 @@
             <div id="wheelPrizeLegend" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
           </div>
         </div>
-      </se
+      </section>
+
+      <section id="tab-tai-khoan" class="hidden space-y-3">
+        <div id="accountGuestCard" class="neon-card p-4 space-y-3 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-violet-600/20 border border-violet-400/35 text-violet-300 flex items-center justify-center text-xl mx-auto">
+            <i class="fa-solid fa-user-lock"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-sm font-black text-white">Chưa Đăng Nhập Tài Khoản</h2>
+            <p class="text-xs text-slate-400">Đăng nhập hoặc đăng ký để nạp tiền, đặt mã bảo mật 4–8 số, áp voucher và lưu acc đã mua.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" data-action="open-auth" data-auth-mode="login" class="py-2.5 btn-neon-violet text-xs">
+              <i class="fa-solid fa-right-to-bracket mr-1"></i>Đăng Nhập
+            </button>
+            <button type="button" data-action="open-auth" data-auth-mode="register" class="py-2.5 btn-neon-cyan text-xs">
+              <i class="fa-solid fa-user-plus mr-1"></i>Đăng Ký
+            </button>
+          </div>
+        </div>
+
+        <div id="accountUserCard" class="hidden space-y-3">
+          <div class="neon-card p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white font-black shrink-0">
+                  <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span id="profileNameText" class="text-sm font-black text-white truncate">user</span>
+                    <span id="profileRoleTag" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-300">Thành viên</span>
+                  </div>
+                  <div id="profileContactLine" class="text-[11px] text-slate-400 truncate">Thành viên HUY STORE VN</div>
+                </div>
+              </div>
+              <button type="button" data-action="logout" class="btn-ghost-dark px-2.5 py-1.5 text-xs text-rose-400 border-rose-500/30 shrink-0">
+                <i class="fa-solid fa-right-from-bracket mr-1"></i>Đăng xuất
+              </button>
+            </div>
+
+            <div class="neon-subcard p-3 flex items-center justify-between gap-2">
+              <div>
+         
